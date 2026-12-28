@@ -1,0 +1,21 @@
+diff --git a/crates/argus-core/src/actions.rs b/crates/argus-core/src/actions.rs
+index 621ef232..192fcb20 100644
+--- a/crates/argus-core/src/actions.rs
++++ b/crates/argus-core/src/actions.rs
+@@ -1123,6 +1123,16 @@ pub(crate) mod tests {
+             crate::process::suspension(pid, birth).unwrap(),
+             Some(crate::process::Suspension::Partial)
+         );
++        // A second Resume can arrive from a menu built before the first one.
++        super::set_suspended(pid, created, false).unwrap();
++        let after = crate::process::suspension(pid, birth).unwrap();
++        let count = unsafe { windows::Win32::System::Threading::ResumeThread(own.0) };
++        println!(
++            "probe: pid={pid} threads={} after_first=Partial after_second={after:?} previous_count={count}",
++            threads.len()
++        );
++        assert_eq!(count, 1);
++        assert_eq!(after, Some(crate::process::Suspension::Partial));
+     }
+ 
+     #[test]

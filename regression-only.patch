@@ -1,0 +1,17 @@
+diff --git a/crates/argus-core/src/actions.rs b/crates/argus-core/src/actions.rs
+index 621ef232..02e6c8e0 100644
+--- a/crates/argus-core/src/actions.rs
++++ b/crates/argus-core/src/actions.rs
+@@ -1123,6 +1123,12 @@ pub(crate) mod tests {
+             crate::process::suspension(pid, birth).unwrap(),
+             Some(crate::process::Suspension::Partial)
+         );
++        // A second Resume can arrive from a menu built before the first one.
++        super::set_suspended(pid, created, false).unwrap();
++        assert_eq!(
++            crate::process::suspension(pid, birth).unwrap(),
++            Some(crate::process::Suspension::Partial)
++        );
+     }
+ 
+     #[test]

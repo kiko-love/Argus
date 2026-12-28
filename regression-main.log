@@ -1,0 +1,20 @@
+running 1 test
+test actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own ... FAILED
+
+failures:
+
+---- actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own stdout ----
+
+thread 'actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own' (25460) panicked at crates\argus-core\src\actions.rs:1128:9:
+assertion `left == right` failed
+  left: Some(None)
+ right: Some(Partial)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 953 filtered out; finished in 0.76s
+
+error: test failed, to rerun pass `-p argus-core --lib`

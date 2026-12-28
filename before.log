@@ -1,0 +1,200 @@
+Round 1
+
+running 1 test
+probe: pid=58312 threads=5 after_first=Partial after_second=Some(None) previous_count=0
+
+thread 'actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own' (30508) panicked at crates\argus-core\src\actions.rs:1134:9:
+assertion `left == right` failed
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own ... FAILED
+
+failures:
+
+failures:
+    actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 953 filtered out; finished in 1.89s
+
+
+Round 2
+
+running 1 test
+probe: pid=45796 threads=6 after_first=Partial after_second=Some(None) previous_count=0
+
+thread 'actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own' (14652) panicked at crates\argus-core\src\actions.rs:1134:9:
+assertion `left == right` failed
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own ... FAILED
+
+failures:
+
+failures:
+    actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 953 filtered out; finished in 1.38s
+
+
+Round 3
+
+running 1 test
+probe: pid=42148 threads=5 after_first=Partial after_second=Some(None) previous_count=0
+
+thread 'actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own' (58352) panicked at crates\argus-core\src\actions.rs:1134:9:
+assertion `left == right` failed
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own ... FAILED
+
+failures:
+
+failures:
+    actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 953 filtered out; finished in 1.67s
+
+
+Round 4
+
+running 1 test
+probe: pid=32148 threads=5 after_first=Partial after_second=Some(None) previous_count=0
+
+thread 'actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own' (10884) panicked at crates\argus-core\src\actions.rs:1134:9:
+assertion `left == right` failed
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own ... FAILED
+
+failures:
+
+failures:
+    actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 953 filtered out; finished in 1.63s
+
+
+Round 5
+
+running 1 test
+probe: pid=12520 threads=5 after_first=Partial after_second=Some(None) previous_count=0
+
+thread 'actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own' (50760) panicked at crates\argus-core\src\actions.rs:1134:9:
+assertion `left == right` failed
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own ... FAILED
+
+failures:
+
+failures:
+    actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 953 filtered out; finished in 1.79s
+
+
+Round 6
+
+running 1 test
+probe: pid=54512 threads=5 after_first=Partial after_second=Some(None) previous_count=0
+
+thread 'actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own' (4884) panicked at crates\argus-core\src\actions.rs:1134:9:
+assertion `left == right` failed
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own ... FAILED
+
+failures:
+
+failures:
+    actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 953 filtered out; finished in 1.54s
+
+
+Round 7
+
+running 1 test
+probe: pid=6676 threads=5 after_first=Partial after_second=Some(None) previous_count=0
+
+thread 'actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own' (42496) panicked at crates\argus-core\src\actions.rs:1134:9:
+assertion `left == right` failed
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own ... FAILED
+
+failures:
+
+failures:
+    actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 953 filtered out; finished in 1.62s
+
+
+Round 8
+
+running 1 test
+probe: pid=35528 threads=5 after_first=Partial after_second=Some(None) previous_count=0
+
+thread 'actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own' (13768) panicked at crates\argus-core\src\actions.rs:1134:9:
+assertion `left == right` failed
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own ... FAILED
+
+failures:
+
+failures:
+    actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 953 filtered out; finished in 1.46s
+
+
+Round 9
+
+running 1 test
+probe: pid=31348 threads=5 after_first=Partial after_second=Some(None) previous_count=0
+
+thread 'actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own' (56508) panicked at crates\argus-core\src\actions.rs:1134:9:
+assertion `left == right` failed
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own ... FAILED
+
+failures:
+
+failures:
+    actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 953 filtered out; finished in 1.36s
+
+
+Round 10
+
+running 1 test
+probe: pid=30860 threads=6 after_first=Partial after_second=Some(None) previous_count=0
+
+thread 'actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own' (12264) panicked at crates\argus-core\src\actions.rs:1134:9:
+assertion `left == right` failed
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own ... FAILED
+
+failures:
+
+failures:
+    actions::tests::a_resume_undoes_one_suspend_and_keeps_the_programs_own
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 953 filtered out; finished in 1.43s
+
+
