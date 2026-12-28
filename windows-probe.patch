@@ -1,0 +1,106 @@
+--- a/crates/argus-core/src/history/tests/recorded_frames.rs
++++ b/crates/argus-core/src/history/tests/recorded_frames.rs
+@@ -7,6 +7,103 @@
+ const DAY: i64 = 20_750;
+ /// Midnight at the start of `DAY`.
+ const DAY_START: i64 = DAY * DAY_MS;
++
++#[test]
++fn local_probe_worker_disk_delta() {
++    use crate::disk_process::{interval_rates, standard_counters};
++    use crate::nt::{ProcessIter, query_system_information};
++    use crate::util::AlignedBuf;
++    use std::io::{BufRead, BufReader, Write};
++    use std::os::windows::process::CommandExt;
++    use std::process::{Command, Stdio};
++    use std::time::Instant;
++    let dir = temp_dir("real-process-disk-exit");
++    let file = dir.join("sample.dat");
++    assert!(crate::disk_process::standard_supported());
++    let mut child = Command::new("python")
++        .creation_flags(0x08000000)
++        .args([
++            "-u",
++            "-c",
++            r#"import sys,os
++data=b'X' * 8388608
++with open(sys.argv[1],'wb') as f:
++    f.write(b'0' * len(data))
++    f.flush()
++    os.fsync(f.fileno())
++    f.seek(0)
++    print('READY')
++    if sys.stdin.readline():
++        f.write(data)
++        f.flush()
++        os.fsync(f.fileno())
++        print('WRITTEN')
++        sys.stdin.readline()
++"#,
++        ])
++        .arg(&file)
++        .stdin(Stdio::piped())
++        .stdout(Stdio::piped())
++        .spawn()
++        .unwrap();
++    let pid = child.id();
++    let mut pipe = BufReader::new(child.stdout.take().unwrap());
++    let mut line = String::new();
++    pipe.read_line(&mut line).unwrap();
++    assert_eq!(line.trim(), "READY");
++    let mut buf = AlignedBuf::with_capacity(2 * 1024 * 1024);
++    let mut read = || {
++        let len = query_system_information(
++            windows::Wdk::System::SystemInformation::SystemProcessInformation,
++            &mut buf,
++        )
++        .unwrap();
++        let info = ProcessIter::new(&buf)
++            .find(|e| e.info.unique_process_id.0 as usize as u32 == pid)?
++            .info;
++        standard_counters(&buf, len, info)
++    };
++    let start = DAY_START + FRAME_MS;
++    let mut rec = HistoryRecorder::new(dir.clone());
++    let idle = proc(43, "Worker.exe", 1., 1 << 20);
++    rec.record(&snapshot(start - 1000, 1., vec![idle.clone()]));
++    let clock = Instant::now();
++    let before = read().expect("worker baseline");
++    writeln!(child.stdin.as_mut().unwrap(), "go").unwrap();
++    line.clear();
++    pipe.read_line(&mut line).unwrap();
++    assert_eq!(line.trim(), "WRITTEN");
++    std::thread::sleep(Duration::from_secs(1).saturating_sub(clock.elapsed()));
++    let elapsed = clock.elapsed().as_secs_f64();
++    let after = read().expect("worker after write");
++    let rate = interval_rates(Some(before), Some(after), Some(elapsed)).unwrap();
++    let delta = after.written - before.written;
++    drop(child.stdin.take());
++    assert!(child.wait().unwrap().success());
++    drop(child);
++    let mut row = idle;
++    row.disk_read = Some(rate.read);
++    row.disk_write = Some(rate.written);
++    rec.record(&snapshot(start, 1., vec![row]));
++    for k in 1..=5 {
++        std::thread::sleep(Duration::from_secs(k + 1).saturating_sub(clock.elapsed()));
++        assert!(read().is_none());
++        rec.record(&snapshot(start + k as i64 * 1000, 0., vec![]));
++    }
++    drop(rec);
++    forget(&dir);
++    let t = table_sorted(&dir, start, start + FRAME_MS, "disk", 1, TableSort::Disk);
++    let written = t.processes[0].disk_write.unwrap();
++    eprintln!(
++        "worker: controlled=8388608 B delta={delta} B elapsed={elapsed:.6}s rate={} B/s recorded={}ms history={written} B ratio={:.4}",
++        rate.written,
++        t.recorded,
++        written as f64 / delta as f64
++    );
++    fs::remove_dir_all(dir).unwrap();
++    assert_eq!(delta, 8388608);
++    assert!(written.abs_diff(delta) < delta / 20);
++}
+ 
+ #[test]
+ fn slower_cadences_seal_a_quarter_hour_into_one_chunk() {

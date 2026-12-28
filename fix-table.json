@@ -1,0 +1,55 @@
+{
+  "recorded": 5000,
+  "processes": [
+    {
+      "name": "Steady.exe",
+      "pid": 42,
+      "createTime": 1,
+      "cpu": 0.0,
+      "cpuMax": 0.0,
+      "mem": 1048576,
+      "io": 40000000,
+      "net": 0,
+      "disk": 40000000,
+      "diskRead": 20000000,
+      "diskWrite": 20000000,
+      "gpu": 0.0,
+      "gpuUntold": 0.0,
+      "gpuMem": 0,
+      "power": 0.0,
+      "threads": 1,
+      "handles": 1,
+      "first": 1792800005000,
+      "last": 1792800005000,
+      "seen": 5000,
+      "trend": [
+        8000000.0
+      ]
+    },
+    {
+      "name": "Burst.exe",
+      "pid": 43,
+      "createTime": 1,
+      "cpu": 0.0,
+      "cpuMax": 0.0,
+      "mem": 1048576,
+      "io": 20000000,
+      "net": 0,
+      "disk": 20000000,
+      "diskRead": 8000000,
+      "diskWrite": 12000000,
+      "gpu": 0.0,
+      "gpuUntold": 0.0,
+      "gpuMem": 0,
+      "power": 0.0,
+      "threads": 1,
+      "handles": 1,
+      "first": 1792800005000,
+      "last": 1792800005000,
+      "seen": 5000,
+      "trend": [
+        4000000.0
+      ]
+    }
+  ]
+}
